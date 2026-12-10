@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahesh Prasad Ahirwar | Data Analyst Portfolio</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-light: #f8fafc;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #0ea5e9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 10px 10px -5px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Top Navigation */
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    /* Full-Width Dark Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 5rem 1.5rem 6rem;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(14, 165, 233, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-banner h1 {
+      font-size: 2.85rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-role {
+      font-size: 1.25rem;
+      color: #93c5fd;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-summary {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+      max-width: 620px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    /* Quick Stats Card in Hero */
+    .hero-stats-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 1.75rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .stat-item {
+      background: rgba(15, 23, 42, 0.45);
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-number {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #38bdf8;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 4.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-tag {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .skill-card h3 {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #dbeafe;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-meta {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .project-tools {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .project-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .exp-role {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .exp-date {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .exp-company {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .exp-card ul {
+      padding-left: 1.25rem;
+      color: var(--text-muted);
+    }
+
+    .exp-card li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Contact Banner */
+    .contact-banner {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-banner h2 {
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-banner p {
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .contact-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .contact-pill:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .hero-banner h1 {
+        font-size: 2.15rem;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo">Mahesh<span>.Analytics</span></div>
+      <nav>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-banner">
+    <div class="hero-inner">
+      <div>
+        <span class="badge">Available for Opportunities &bull; Bengaluru, India</span>
+        <h1>Mahesh Prasad Ahirwar</h1>
+        <div class="hero-role">Data Analyst | Marketing &amp; Credit Risk Analytics</div>
+        <p class="hero-summary">
+          Data Analyst with 4+ years of hands-on experience turning raw marketing, media, and credit risk datasets into clear business decisions. Skilled in SQL, Python, Excel, and predictive modeling, backed by a Bachelor of Engineering in Electronics &amp; Communication.
+        </p>
+        <div class="btn-group">
+          <a href="mailto:mahesh.ahirwar1208@gmail.com" class="btn btn-primary">Email Me</a>
+          <a href="https://www.linkedin.com/in/mahesh-prasad-ahirwar" target="_blank" rel="noopener noreferrer" class="btn btn-glass">LinkedIn</a>
+          <a href="https://github.com/MHTech007" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub</a>
+          <a href="Mahesh_Prasad_Ahirwar_Resume.pdf" target="_blank" class="btn btn-glass">Download Resume</a>
+        </div>
+      </div>
+
+      <div class="hero-stats-card">
+        <div class="stat-row">
+          <div class="stat-item">
+            <span class="stat-number">4+ Yrs</span>
+            <span class="stat-label">Analytics Experience</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">SQL &amp; Py</span>
+            <span class="stat-label">Core Tech Stack</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">2 Domains</span>
+            <span class="stat-label">Media &amp; Credit Risk</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">B.E. ECE</span>
+            <span class="stat-label">Engineering Degree</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="skills">
+      <div class="section-header">
+        <span class="section-tag">Core Competencies</span>
+        <h2>Technical Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Databases &amp; Querying</h3>
+          <div class="pill-wrap">
+            <span class="pill">MySQL</span>
+            <span class="pill">SQL</span>
+            <span class="pill">DBeaver</span>
+            <span class="pill">Data Extraction</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Programming &amp; ML</h3>
+          <div class="pill-wrap">
+            <span class="pill">Python</span>
+            <span class="pill">Pandas</span>
+            <span class="pill">Scikit-Learn</span>
+            <span class="pill">SAS</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Analytics &amp; BI</h3>
+          <div class="pill-wrap">
+            <span class="pill">Advanced Excel</span>
+            <span class="pill">Campaign ROI</span>
+            <span class="pill">Credit Risk Modeling</span>
+            <span class="pill">KPI Reporting</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Engineering Foundation</h3>
+          <div class="pill-wrap">
+            <span class="pill">Electronics &amp; Comm.</span>
+            <span class="pill">Hardware Systems</span>
+            <span class="pill">Statistical Analysis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header">
+        <span class="section-tag">Portfolio Work</span>
+        <h2>Featured Projects</h2>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div>
+            <h3>Digital Campaign Conversion Prediction</h3>
+            <p>
+              Built an end-to-end classification pipeline using Python and Scikit-Learn to predict customer conversions across digital media channels and optimize ad spend allocation.
+            </p>
+          </div>
+          <div class="project-meta">
+            <span class="project-tools">Python &bull; Pandas &bull; Scikit-Learn</span>
+            <a href="https://github.com/MHTech007" target="_blank" rel="noopener noreferrer" class="project-link">View Code &rarr;</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <h3>Credit Risk Loan Default Analysis</h3>
+            <p>
+              Cleaned and analyzed borrower repayment datasets using SQL and Python to identify high-risk applicant segments and tune precision-recall thresholds for risk scoring.
+            </p>
+          </div>
+          <div class="project-meta">
+            <span class="project-tools">MySQL &bull; Python &bull; SAS &bull; Excel</span>
+            <a href="https://github.com/MHTech007" target="_blank" rel="noopener noreferrer" class="project-link">View Code &rarr;</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <h3>Automated Media Performance Dashboard</h3>
+            <p>
+              Designed automated SQL queries and Excel reporting templates to track impressions, CTR, CPA, and multi-channel campaign pacing for stakeholders.
+            </p>
+          </div>
+          <div class="project-meta">
+            <span class="project-tools">MySQL &bull; DBeaver &bull; Excel</span>
+            <a href="https://github.com/MHTech007" target="_blank" rel="noopener noreferrer" class="project-link">View Summary &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-header">
+        <span class="section-tag">Career History</span>
+        <h2>Work Experience</h2>
+      </div>
+      <div class="timeline">
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Data Analyst (Media &amp; Marketing Analytics)</div>
+            <span class="exp-date">2023 – 2025</span>
+          </div>
+          <div class="exp-company">Omnicom Media Group</div>
+          <ul>
+            <li>Analyzed multi-channel digital campaign performance data using MySQL, Python, and Excel to improve media efficiency.</li>
+            <li>Built automated reporting workflows and KPI trackers for marketing stakeholders.</li>
+            <li>Performed audience segmentation and funnel diagnostics to identify conversion drop-offs.</li>
+          </ul>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Data Analyst (Credit Risk)</div>
+            <span class="exp-date">2020 – 2022</span>
+          </div>
+          <div class="exp-company">Dhuruv Technical Pvt Ltd</div>
+          <ul>
+            <li>Queried and validated large financial and loan portfolio datasets using SQL and DBeaver.</li>
+            <li>Evaluated borrower risk indicators and generated delinquency trend reports for underwriting teams.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-header">
+        <span class="section-tag">Academic Background</span>
+        <h2>Education</h2>
+      </div>
+      <div class="exp-card">
+        <div class="exp-top">
+          <div class="exp-role">Bachelor of Engineering (B.E.) — Electronics &amp; Communication Engineering</div>
+          <span class="exp-date">2016 – 2020</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-banner">
+        <h2>Let's Connect</h2>
+        <p>Open to Data Analyst, Marketing Analyst, and Business Intelligence roles in Bengaluru or remote/international teams.</p>
+        <div class="contact-cards">
+          <a href="mailto:mahesh.ahirwar1208@gmail.com" class="contact-pill">mahesh.ahirwar1208@gmail.com</a>
+          <a href="https://www.linkedin.com/in/mahesh-prasad-ahirwar" target="_blank" rel="noopener noreferrer" class="contact-pill">LinkedIn Profile</a>
+          <a href="https://github.com/MHTech007" target="_blank" rel="noopener noreferrer" class="contact-pill">GitHub (MHTech007)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Mahesh Prasad Ahirwar. All rights reserved.
+  </footer>
+
+</body>
+</html>

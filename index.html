@@ -1,134 +1,560 @@
-<!-- Add this <style> block inside your <head> tag or main CSS file -->
-<style>
-  .project-table-section {
-    max-width: 1100px;
-    margin: 3rem auto;
-    padding: 0 1.5rem;
-    font-family: inherit;
-  }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahesh Prasad Ahirwar | Data Analyst Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  .project-table-section h2 {
-    margin-bottom: 1rem;
-    font-size: 1.75rem;
-  }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0d1117;
+      color: #e6edf3;
+      line-height: 1.6;
+    }
 
-  .table-responsive {
-    overflow-x: auto;
-    border-radius: 8px;
-    border: 1px solid #2d333b;
-  }
+    a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
 
-  .projects-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: #0d1117;
-    color: #e6edf3;
-    text-align: left;
-    font-size: 0.95rem;
-  }
+    a:hover {
+      text-decoration: underline;
+    }
 
-  .projects-table th,
-  .projects-table td {
-    padding: 0.85rem 1rem;
-    border: 1px solid #2d333b;
-  }
+    /* Navigation */
+    header {
+      background-color: #161b22;
+      border-bottom: 1px solid #2d333b;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-  .projects-table th {
-    background-color: #161b22;
-    font-weight: 600;
-    text-align: center;
-    color: #f0f6fc;
-  }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
 
-  .projects-table tr:hover {
-    background-color: #161b22;
-  }
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #f0f6fc;
+    }
 
-  .projects-table a {
-    color: #58a6ff;
-    text-decoration: none;
-    font-weight: 500;
-  }
+    nav a {
+      color: #c9d1d9;
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+    }
 
-  .projects-table a:hover {
-    text-decoration: underline;
-  }
-</style>
+    nav a:hover {
+      color: #58a6ff;
+      text-decoration: none;
+    }
 
-<!-- Paste this <section> right below your Featured Projects section -->
-<section id="all-projects" class="project-table-section">
-  <p style="text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; opacity: 0.7;">Complete Repository</p>
-  <h2>All Projects &amp; ML Experiments</h2>
+    /* Layout Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
 
-  <div class="table-responsive">
-    <table class="projects-table">
-      <thead>
-        <tr>
-          <th>Project Name</th>
-          <th>Algorithm</th>
-          <th>Type</th>
-          <th>Problem</th>
-          <th>Dataset</th>
-          <th>Result</th>
-          <th>Notebook</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Ad Spend &amp; Sales ROI Forecasting</strong></td>
-          <td>Linear Regression</td>
-          <td>Regression</td>
-          <td>Predict sales revenue from multi-channel ad spend</td>
-          <td>Marketing Attribution Data</td>
-          <td>R² Score: 0.84</td>
-          <td><a href="https://github.com" target="_blank">View Notebook →</a></td>
-        </tr>
-        <tr>
-          <td><strong>Digital Campaign Conversion Prediction</strong></td>
-          <td>Logistic Regression</td>
-          <td>Classification</td>
-          <td>Predict customer conversion &amp; term deposit sign-ups</td>
-          <td>Bank Marketing Campaign</td>
-          <td>Accuracy: 89% | AUC: 0.87</td>
-          <td><a href="https://github.com" target="_blank">View Notebook →</a></td>
-        </tr>
-        <tr>
-          <td><strong>Credit Risk Loan Default Analysis</strong></td>
-          <td>Decision Tree</td>
-          <td>Classification</td>
-          <td>Identify high-risk borrower default segments</td>
-          <td>Loan Portfolio Dataset</td>
-          <td>Precision-Recall Tuned</td>
-          <td><a href="https://github.com" target="_blank">View Notebook →</a></td>
-        </tr>
-        <tr>
-          <td><strong>Credit Card Churn &amp; Risk Scoring</strong></td>
-          <td>Random Forest</td>
-          <td>Classification</td>
-          <td>Classify high-risk credit card customer behavior</td>
-          <td>Credit Card Customer Data</td>
-          <td>F1-Score: 0.86</td>
-          <td><a href="https://github.com" target="_blank">View Notebook →</a></td>
-        </tr>
-        <tr>
-          <td><strong>Lead Scoring &amp; Propensity Model</strong></td>
-          <td>KNN</td>
-          <td>Classification</td>
-          <td>Classify high-intent campaign leads</td>
-          <td>Digital Media Leads</td>
-          <td>Accuracy: 83%</td>
-          <td><a href="https://github.com" target="_blank">View Notebook →</a></td>
-        </tr>
-        <tr>
-          <td><strong>Audience &amp; Customer Segmentation</strong></td>
-          <td>K-Means</td>
-          <td>Clustering</td>
-          <td>Group users by engagement and spend behavior</td>
-          <td>Multi-Channel Media Data</td>
-          <td>4 Distinct Segments</td>
-          <td><a href="https://github.com" target="_blank">View Notebook →</a></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+    section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid #21262d;
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-size: 0.78rem;
+      color: #8b949e;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: #f0f6fc;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #161b22;
+      border: 1px solid #2d333b;
+      color: #58a6ff;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      color: #f0f6fc;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: #8b949e;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      max-width: 720px;
+      color: #c9d1d9;
+      margin-bottom: 1.75rem;
+      font-size: 1.05rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      padding: 0.65rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid #2d333b;
+      background-color: #161b22;
+      color: #f0f6fc;
+    }
+
+    .btn-primary {
+      background-color: #238636;
+      border-color: #2ea043;
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background-color: #161b22;
+      border: 1px solid #2d333b;
+      border-radius: 8px;
+      padding: 1.1rem;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.15rem;
+      color: #f0f6fc;
+    }
+
+    .stat-card span {
+      font-size: 0.88rem;
+      color: #8b949e;
+    }
+
+    /* Cards Grid (Skills & Featured Projects) */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: #161b22;
+      border: 1px solid #2d333b;
+      border-radius: 8px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      color: #f0f6fc;
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: #8b949e;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      font-size: 0.85rem;
+      color: #79c0ff;
+      font-weight: 500;
+    }
+
+    /* Tabular All Projects Section */
+    .table-responsive {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid #2d333b;
+    }
+
+    .projects-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #0d1117;
+      color: #e6edf3;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+
+    .projects-table th,
+    .projects-table td {
+      padding: 0.85rem 1rem;
+      border: 1px solid #2d333b;
+    }
+
+    .projects-table th {
+      background-color: #161b22;
+      font-weight: 600;
+      text-align: center;
+      color: #f0f6fc;
+      white-space: nowrap;
+    }
+
+    .projects-table tr:hover {
+      background-color: #161b22;
+    }
+
+    /* Experience & Education */
+    .exp-item {
+      background-color: #161b22;
+      border: 1px solid #2d333b;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .exp-header h3 {
+      color: #f0f6fc;
+      font-size: 1.15rem;
+    }
+
+    .exp-date {
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+
+    .exp-company {
+      color: #58a6ff;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      font-size: 0.95rem;
+    }
+
+    .exp-item ul {
+      padding-left: 1.25rem;
+      color: #c9d1d9;
+    }
+
+    .exp-item li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0;
+      text-align: center;
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">Mahesh.Analytics</div>
+      <nav>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#all-projects">All Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="badge">Available for Opportunities • Bengaluru, India</div>
+      <h1>Mahesh Prasad Ahirwar</h1>
+      <div class="hero-subtitle">Data Analyst | Marketing &amp; Credit Risk Analytics</div>
+      <p>
+        Data Analyst with 4+ years of hands-on experience turning raw marketing, media, and credit risk datasets into clear business decisions. Skilled in SQL, Python, Excel, and predictive modeling, backed by a Bachelor of Engineering in Electronics &amp; Communication.
+      </p>
+
+      <div class="btn-group">
+        <a href="mailto:mahesh.ahirwar1208@gmail.com" class="btn btn-primary">Email Me</a>
+        <a href="https://linkedin.com" target="_blank" class="btn">LinkedIn</a>
+        <a href="https://github.com" target="_blank" class="btn">GitHub</a>
+        <a href="#" class="btn">Download Resume</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <strong>4+ Yrs</strong>
+          <span>Analytics Experience</span>
+        </div>
+        <div class="stat-card">
+          <strong>SQL &amp; Py</strong>
+          <span>Core Tech Stack</span>
+        </div>
+        <div class="stat-card">
+          <strong>2 Domains</strong>
+          <span>Media &amp; Credit Risk</span>
+        </div>
+        <div class="stat-card">
+          <strong>B.E. ECE</strong>
+          <span>Engineering Degree</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+      <div class="section-label">Core Competencies</div>
+      <h2>Technical Skills</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Databases &amp; Querying</h3>
+          <p class="tags">MySQL • SQL • DBeaver • Data Extraction</p>
+        </div>
+        <div class="card">
+          <h3>Programming &amp; ML</h3>
+          <p class="tags">Python • Pandas • Scikit-Learn • SAS</p>
+        </div>
+        <div class="card">
+          <h3>Analytics &amp; BI</h3>
+          <p class="tags">Advanced Excel • Campaign ROI • Credit Risk Modeling • KPI Reporting</p>
+        </div>
+        <div class="card">
+          <h3>Engineering Foundation</h3>
+          <p class="tags">Electronics &amp; Comm. • Hardware Systems • Statistical Analysis</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects">
+      <div class="section-label">Portfolio Work</div>
+      <h2>Featured Projects</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <h3>Digital Campaign Conversion Prediction</h3>
+            <p>Built an end-to-end classification pipeline using Python and Scikit-Learn to predict customer conversions across digital media channels and optimize ad spend allocation.</p>
+          </div>
+          <div class="tags">Python • Pandas • Scikit-Learn &nbsp;|&nbsp; <a href="https://github.com" target="_blank">View Code →</a></div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Credit Risk Loan Default Analysis</h3>
+            <p>Cleaned and analyzed borrower repayment datasets using SQL and Python to identify high-risk applicant segments and tune precision-recall thresholds for risk scoring.</p>
+          </div>
+          <div class="tags">MySQL • Python • SAS • Excel &nbsp;|&nbsp; <a href="https://github.com" target="_blank">View Code →</a></div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Automated Media Performance Dashboard</h3>
+            <p>Designed automated SQL queries and Excel reporting templates to track impressions, CTR, CPA, and multi-channel campaign pacing for stakeholders.</p>
+          </div>
+          <div class="tags">MySQL • DBeaver • Excel &nbsp;|&nbsp; <a href="https://github.com" target="_blank">View Summary →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Projects Table (Added Section) -->
+    <section id="all-projects">
+      <div class="section-label">Complete Repository</div>
+      <h2>All Projects &amp; ML Experiments</h2>
+      <div class="table-responsive">
+        <table class="projects-table">
+          <thead>
+            <tr>
+              <th>Project Name</th>
+              <th>Algorithm</th>
+              <th>Type</th>
+              <th>Problem</th>
+              <th>Dataset</th>
+              <th>Result</th>
+              <th>Notebook</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ad Spend &amp; Sales ROI Forecasting</strong></td>
+              <td>Linear Regression</td>
+              <td>Regression</td>
+              <td>Predict sales revenue from multi-channel ad spend</td>
+              <td>Marketing Attribution Data</td>
+              <td>R² Score: 0.84</td>
+              <td><a href="https://github.com" target="_blank">View Notebook →</a></td>
+            </tr>
+            <tr>
+              <td><strong>Digital Campaign Conversion Prediction</strong></td>
+              <td>Logistic Regression</td>
+              <td>Classification</td>
+              <td>Predict customer conversion &amp; term deposit sign-ups</td>
+              <td>Bank Marketing Campaign</td>
+              <td>Accuracy: 89% | AUC: 0.87</td>
+              <td><a href="https://github.com" target="_blank">View Notebook →</a></td>
+            </tr>
+            <tr>
+              <td><strong>Credit Risk Loan Default Analysis</strong></td>
+              <td>Decision Tree</td>
+              <td>Classification</td>
+              <td>Identify high-risk borrower default segments</td>
+              <td>Loan Portfolio Dataset</td>
+              <td>Precision-Recall Tuned</td>
+              <td><a href="https://github.com" target="_blank">View Notebook →</a></td>
+            </tr>
+            <tr>
+              <td><strong>Credit Card Churn &amp; Risk Scoring</strong></td>
+              <td>Random Forest</td>
+              <td>Classification</td>
+              <td>Classify high-risk credit card customer behavior</td>
+              <td>Credit Card Customer Data</td>
+              <td>F1-Score: 0.86</td>
+              <td><a href="https://github.com" target="_blank">View Notebook →</a></td>
+            </tr>
+            <tr>
+              <td><strong>Lead Scoring &amp; Propensity Model</strong></td>
+              <td>KNN</td>
+              <td>Classification</td>
+              <td>Classify high-intent campaign leads</td>
+              <td>Digital Media Leads</td>
+              <td>Accuracy: 83%</td>
+              <td><a href="https://github.com" target="_blank">View Notebook →</a></td>
+            </tr>
+            <tr>
+              <td><strong>Audience &amp; Customer Segmentation</strong></td>
+              <td>K-Means</td>
+              <td>Clustering</td>
+              <td>Group users by engagement and spend behavior</td>
+              <td>Multi-Channel Media Data</td>
+              <td>4 Distinct Segments</td>
+              <td><a href="https://github.com" target="_blank">View Notebook →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section id="experience">
+      <div class="section-label">Career History</div>
+      <h2>Work Experience</h2>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <h3>Data Analyst (Media &amp; Marketing Analytics)</h3>
+          <span class="exp-date">2023 – 2025</span>
+        </div>
+        <div class="exp-company">Omnicom Media Group</div>
+        <ul>
+          <li>Analyzed multi-channel digital campaign performance data using MySQL, Python, and Excel to improve media efficiency.</li>
+          <li>Built automated reporting workflows and KPI trackers for marketing stakeholders.</li>
+          <li>Performed audience segmentation and funnel diagnostics to identify conversion drop-offs.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <h3>Data Analyst (Credit Risk)</h3>
+          <span class="exp-date">2020 – 2022</span>
+        </div>
+        <div class="exp-company">Dhuruv Technical Pvt Ltd</div>
+        <ul>
+          <li>Queried and validated large financial and loan portfolio datasets using SQL and DBeaver.</li>
+          <li>Evaluated borrower risk indicators and generated delinquency trend reports for underwriting teams.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="section-label">Academic Background</div>
+      <h2>Education</h2>
+      <div class="exp-item">
+        <div class="exp-header">
+          <h3>Bachelor of Engineering (B.E.) — Electronics &amp; Communication Engineering</h3>
+          <span class="exp-date">2016 – 2020</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="border-bottom: none;">
+      <h2>Let's Connect</h2>
+      <p style="color: #c9d1d9; margin-bottom: 1.25rem;">
+        Open to Data Analyst, Marketing Analyst, and Business Intelligence roles in Bengaluru or remote/international teams.
+      </p>
+      <div class="btn-group">
+        <a href="mailto:mahesh.ahirwar1208@gmail.com" class="btn">mahesh.ahirwar1208@gmail.com</a>
+        <a href="https://linkedin.com" target="_blank" class="btn">LinkedIn Profile</a>
+        <a href="https://github.com" target="_blank" class="btn">GitHub (MHTech007)</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Mahesh Prasad Ahirwar. All rights reserved.
+  </footer>
+
+</body>
+</html>
